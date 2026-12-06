@@ -259,7 +259,6 @@ hl.bind("code:148", hl.dsp.workspace.toggle_special("calc"))
 hl.bind(mainMod .. " + SHIFT + code:148", hl.dsp.window.move({ workspace = "special:calc" }))
 hl.bind("code:148", hl.dsp.exec_cmd("qalculate-gtk"))
 
--- CHANGED: Consolidated Nix-Shell popup rules
 hl.window_rule({
     name = "nix_popup",
     match = { class = "^(nix-popup)$" },
@@ -282,7 +281,6 @@ hl.window_rule({
 hl.bind(mainMod .. " + SHIFT + code:157", hl.dsp.window.move({ workspace = "special:nix-popup" }))
 hl.bind("code:157", hl.dsp.exec_cmd("~/.config/hypr/scripts/toggle-nix-popup.sh"))
 
--- CHANGED: Fixed suppress maximize rule
 hl.window_rule({
     name = "suppress_maximize_all",
     match = { class = ".*" },
@@ -302,14 +300,14 @@ hl.window_rule({
 
 -- Custom commands & scripts
 -- hl.bind("monitoradded", hl.dsp.exec_cmd("~/.config/hypr/scripts/on-monitor-change.sh"))
-hl.bind("ALT + SUPER + SHIFT + L", hl.dsp.exec_cmd("firefox -new-window https://www.linkedin.com"))
-hl.bind("ALT + SUPER + SHIFT + P", hl.dsp.exec_cmd("firefox -new-window https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPUmafVB2u3w6rt9u4qYe-SjyFxAsqwquDjg&s"))
+hl.bind("ALT + SUPER + SHIFT + L", hl.dsp.exec_cmd("zen-beta -new-window https://www.linkedin.com"))
+hl.bind("ALT + SUPER + SHIFT + P", hl.dsp.exec_cmd("zen-beta -new-window https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPUmafVB2u3w6rt9u4qYe-SjyFxAsqwquDjg&s"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("~/code/emoji/emojipick.py"))
 
 -- Autostart
 hl.on("hyprland.start", function()
     hl.exec_cmd("noctalia")
-    hl.exec_cmd("firefox")
+    hl.exec_cmd("zen-beta")
     hl.exec_cmd("moniqued")
     hl.exec_cmd("hyprctl plugin load /run/current-system/sw/lib/libhyprcapture.so")
 end)
